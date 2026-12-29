@@ -1,1 +1,15 @@
-body { font-family: system-ui, sans-serif; background: #f7eee3; color: #3f2718; max-width: 700px; margin: auto; padding: 16px; }
+body {
+  font-family: system-ui, sans-serif;
+  background: #f7eee3;
+  color: #3f2718;
+  max-width: 700px;
+  margin: auto;
+  padding: 16px;
+}
+
+.receita {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+}
