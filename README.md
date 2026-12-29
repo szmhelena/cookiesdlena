@@ -6,3 +6,4 @@ plataforma ou webapp interativo com diferentes seções que permita:
 - cadastrar e acompanhar pedidos e encomendas feitas
 - investimentos futuros para a loja (material para gravação, preparação, marketing e afins)
 - acessar links utilizados (linktree, instagram, tiktok e 99)
+- acompanhar posts a serem feitos durante a semana
