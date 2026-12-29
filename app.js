@@ -1,3 +1,4 @@
+let editando = null; // posição da receita em edição
 // 1. Os dados (de exemplo)
 const receitas = [
   {
@@ -21,7 +22,7 @@ function mostrarReceitas() {
   const fornadas = Number(campo.value);
   area.innerHTML = "";
 
-  for (const receita of receitas) {
+  for (const [posicao, receita] of receitas.entries()) {
     const cartao = document.createElement("div");
     cartao.className = "receita";
 
@@ -36,7 +37,30 @@ function mostrarReceitas() {
       linha.textContent = `${total} ${medida}${ingrediente.nome}`;
         cartao.append(linha);
     }
-
+      const botao = document.createElement("button");
+      botao.textContent = "Excluir";
+      botao.addEventListener("click", function () {
+        if (confirm(`Excluir "${receita.nome}"?`)) {
+          receitas.splice(posicao, 1);
+          editando = null;
+          formulario.reset();
+          salvarReceitas();
+          mostrarReceitas();
+        }
+      });
+      cartao.append(botao);
+      const botaoEditar = document.createElement("button");
+      botaoEditar.textContent = "Editar";
+      botaoEditar.addEventListener("click", function () {
+        editando = posicao;
+        document.querySelector("#nome").value = receita.nome;
+        document.querySelector("#rendimento").value = receita.rendimento;
+        document.querySelector("#ingredientes").value = receita.ingredientes
+          .map((i) => [i.quantidade, i.unidade, i.nome].filter(Boolean).join(" "))
+          .join("\n");
+        formulario.scrollIntoView();
+      });
+      cartao.append(botaoEditar);
     area.append(cartao);
   }
 }
@@ -72,11 +96,18 @@ if (lidos.includes(null)) {
   alert("Confira os ingredientes. Exemplo: 200 g farinha");
   return;
 }
-  receitas.push({
-    nome: document.querySelector("#nome").value,
-    rendimento: Number(document.querySelector("#rendimento").value),
-    ingredientes: lidos,
-  });
+ const nova = {
+  nome: document.querySelector("#nome").value,
+  rendimento: Number(document.querySelector("#rendimento").value),
+  ingredientes: lidos,
+};
+
+if (editando === null) {
+  receitas.push(nova);
+} else {
+  receitas[editando] = nova; // substitui a antiga
+  editando = null;
+}
 
   salvarReceitas();
   formulario.reset(); // limpa os campos

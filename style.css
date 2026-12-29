@@ -1,14 +1,14 @@
 body {
   font-family: system-ui, sans-serif;
-  background: #f7eee3;
-  color: #3f2718;
+  background: #fae5d3;
+  color: #663f26;
   max-width: 700px;
   margin: auto;
   padding: 16px;
 }
 
 .receita {
-  background: white;
+  background: #ffffff;
   border-radius: 12px;
   padding: 16px;
   margin-top: 16px;
@@ -19,4 +19,13 @@ form {
   flex-direction: column;
   gap: 8px;
   margin-bottom: 16px;
+}
+
+button {
+  background: #9b6540;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
 }
